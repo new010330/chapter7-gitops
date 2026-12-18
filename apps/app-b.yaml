@@ -3,14 +3,14 @@ kind: Application
 metadata:
   name: chapter7-app-b
   namespace: argocd
-  annotations:
-           argocd.argoproj.io/sync-wave: "1"
 spec:
   project: default
   source:
     repoURL: https://github.com/new010330/chapter7-gitops.git
     targetRevision: main
     path: workloads/app-b
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
   destination:
     server: https://kubernetes.default.svc
     namespace: chapter7
