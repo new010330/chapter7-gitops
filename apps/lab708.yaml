@@ -1,0 +1,16 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: chapter7-lab708
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "2"
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/new010330/chapter7-gitops.git
+    targetRevision: main
+    path: workloads/lab708
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: chapter7
