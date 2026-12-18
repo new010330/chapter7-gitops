@@ -1,0 +1,17 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: chapter7-app-b
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/new010330/chapter7-gitops.git
+    targetRevision: main
+    path: workloads/app-b
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: chapter7
+  syncPolicy:
+    automated:
+      selfHeal: true

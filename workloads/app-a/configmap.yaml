@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-a-config
+  namespace: chapter7
+data:
+  message: "Application A"
